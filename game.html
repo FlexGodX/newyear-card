@@ -88,6 +88,8 @@ button.pill:active{transform:scale(.96)}
   background:rgba(255,155,90,.12);font:800 clamp(13px,3.8vw,16px)/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent2)}
 .title-lead{margin:13px auto 0;max-width:430px;font-size:14.5px;line-height:1.55;color:#c7d4dd}
 .title-cta{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.title-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.title-row .ghost{padding:13px 6px;font-size:13.5px;white-space:nowrap;width:100%}
 .title-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:2px}
 .stat-chip{display:inline-flex;align-items:baseline;gap:5px;padding:7px 11px;border-radius:12px;background:rgba(255,255,255,.055);
   border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--muted)}
@@ -236,6 +238,24 @@ button.pill:active{transform:scale(.96)}
 .mini-title{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.12;margin:0 0 5px}
 .mini-quote{font-size:12px;line-height:1.4;color:#3a4652;margin:0;flex:1}
 .mini-by{font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a6a48;margin-top:8px}
+
+/* all mini-games hub */
+.hub-panel{max-width:520px}
+.hub-grid{display:flex;flex-direction:column;gap:9px}
+.hub-card{appearance:none;border:0;width:100%;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;padding:11px 12px;border-radius:18px;
+  background:linear-gradient(160deg,#fbf4e3,#f0e0c3);color:var(--ink);box-shadow:0 12px 24px -16px rgba(0,0,0,.8);transition:transform .12s,box-shadow .12s;font-family:var(--sans)}
+.hub-card:hover{transform:translateY(-1px);box-shadow:0 16px 28px -16px rgba(0,0,0,.9)}
+.hub-card:active{transform:scale(.99)}
+.hub-ico{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#1b2632;display:grid;place-items:center;font-size:23px;box-shadow:0 8px 16px -8px rgba(27,38,50,.6)}
+.hub-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hub-name{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.12;letter-spacing:-.01em}
+.hub-desc{font-size:12px;line-height:1.4;color:#4a5562;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hub-state{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a7a55;margin-top:3px}
+.hub-card.ok .hub-state{color:#1f7a5a}
+.hub-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:34px}
+.hub-check{font-size:14px;line-height:1;color:#1f7a5a;font-weight:800}
+.hub-play{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1b2632;color:#ffc98a;font-size:12px;padding-left:2px}
+.hub-card.ok .hub-play{background:#1f7a5a;color:#fff}
 
 /* minigame overlay */
 .mg-overlay{position:fixed;inset:0;z-index:70;background:rgba(4,10,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -404,6 +424,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 
 /* ================== content ================== */
 const CARDS = [
@@ -516,7 +537,7 @@ const CHAPTERS = [
     blocks: [
       { t: 'chat', lines: [['v', 'Ты женский спавнер'], ['v', 'Ебать, девушек в маршрутке едет красивых. Впервые такое вижу'], ['r', 'Эахахахахх'], ['r', 'Работай чё']] }
     ],
-    game: { id: 'target', icon: '👀', name: 'Поймай взгляд', desc: 'В маршрутке столько интересного! Поймай шустрый взгляд 8 раз за 20 секунд.', hint: 'Тапай по кругляшу с глазами' },
+    game: { id: 'spawner', icon: '🚐', name: 'Женский спавнер', desc: 'Маршрутка у остановки, а девушки всё подходят и подходят. Тапай по полосе, когда девушка в зоне посадки, и посади 10 пассажирок за 22 секунды.', hint: 'Тапай по полосе (или жми 1–4), когда девушка в зоне посадки ♥' },
     afterBlocks: [],
     card: CARDS[6]
   },
@@ -526,7 +547,7 @@ const CHAPTERS = [
     blocks: [
       { t: 'chat', lines: [['r', 'А чем конкретно ты занимаешься?'], ['v', 'Рассказываю, чем занимаюсь'], ['r', 'Звучит оч круто. Эаэаххахаха. Идеальная научка. Микропластик в яичках. Согласен полностью']] }
     ],
-    game: { id: 'simon', icon: '🧪', name: 'Повтори реакцию', desc: 'Настоящая лаборатория: запомни, какие колбы загораются, и повтори последовательность. Три раунда — 3, 4 и 5 шагов.', hint: 'Смотри на колбы и повторяй по порядку' },
+    game: { id: 'plastic', icon: '🔬', name: 'Микропластик в яичках', desc: 'Идеальная научка: в образце спрятался микропластик. Вылови 10 частиц за 22 секунды и не задень здоровые клетки.', hint: 'Тапай по цветным частицам микропластика · клетки не трогай' },
     afterBlocks: [
       { t: 'note', html: 'А ещё в тот вечер я записал для тебя голосовое, которое стоит переслушать:' },
       { t: 'voice', key: 'v_thanks', who: 'v', cap: '«Спасибо, братан, реально. Это то, что мне как раз таки надо… Спасибо, бро»' }
@@ -714,6 +735,33 @@ function openCollection() {
   $('#ov').onclick = (e) => { if (e.target.id === 'ov') closeOverlay(); };
   $('#ovClose').onclick = closeOverlay;
 }
+function openHub() {
+  overlayMode = 'hub';
+  closeLightbox();
+  const games = CHAPTERS.map((ch, i) => ({ ch, i })).filter((x) => x.ch.game);
+  const done = games.filter((x) => S.games.includes(x.i)).length;
+  $('#overlay').innerHTML = `<div class="overlay" id="ov">
+    <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Все мини-игры">
+      <div class="modal-head">
+        <div><h2 class="modal-title">Все мини-игры</h2><div class="modal-sub">${games.length} штук · пройдено ${done} из ${games.length} · выбирай любую и играй сразу</div></div>
+        <button type="button" class="xbtn" id="ovClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="hub-grid">${games.map(({ ch, i }) => {
+        const gm = ch.game, ok = S.games.includes(i);
+        return `<button type="button" class="hub-card${ok ? ' ok' : ''}" data-game="${i}">
+          <span class="hub-ico">${gm.icon}</span>
+          <span class="hub-main"><span class="hub-name">${esc(gm.name)}</span><span class="hub-desc">${esc(gm.desc)}</span><span class="hub-state">${ok ? '✓ пройдена' : 'глава ' + (i + 1) + ' · ещё не пройдена'}</span></span>
+          <span class="hub-side">${ok ? '<span class="hub-check">✓</span>' : ''}<span class="hub-play">▶</span></span>
+        </button>`;
+      }).join('')}</div>
+    </div>
+  </div>`;
+  $('#ov').onclick = (e) => { if (e.target.id === 'ov') closeOverlay(); };
+  $('#ovClose').onclick = closeOverlay;
+  $$('.hub-card').forEach((c) => {
+    c.onclick = () => { sfx('click'); const idx = +c.dataset.game; closeOverlay(); openMinigame(idx, { free: true }); };
+  });
+}
 document.addEventListener('click', (e) => {
   const v = e.target.closest('.voice');
   if (v) { playVoice(v.dataset.key, v); return; }
@@ -820,14 +868,16 @@ function renderTitle() {
   window.scrollTo(0, 0);
   const colBtn = S.cards.length ? `<button type="button" class="ghost" id="colBtn">🃏 Коллекция · ${S.cards.length}/${CARDS.length}</button>` : '';
   const giftBtn = `<button type="button" class="ghost" id="giftBtn">🎁 Письмо и диплом</button>`;
+  const hubBtn = `<button type="button" class="ghost" id="hubBtn">🎮 Все мини-игры</button>`;
+  const duo = `<div class="title-row">${giftBtn}${hubBtn}</div>`;
   let cta = '';
   if (S.done) {
-    cta = `<button type="button" class="next-btn" id="startBtn">Открыть диплом →</button>${giftBtn}${colBtn}<button type="button" class="link-btn" id="restartBtn">Пройти заново</button>`;
+    cta = `<button type="button" class="next-btn" id="startBtn">Открыть диплом →</button>${duo}${colBtn}<button type="button" class="link-btn" id="restartBtn">Пройти заново</button>`;
   } else if (S.next > 0) {
     const label = S.next >= 13 ? 'Продолжить: финал →' : `Продолжить: глава ${S.next + 1} из ${CHAPTERS.length} →`;
-    cta = `<button type="button" class="next-btn" id="startBtn">${label}</button>${giftBtn}${colBtn}<button type="button" class="link-btn" id="restartBtn">Начать заново</button>`;
+    cta = `<button type="button" class="next-btn" id="startBtn">${label}</button>${duo}${colBtn}<button type="button" class="link-btn" id="restartBtn">Начать заново</button>`;
   } else {
-    cta = `<button type="button" class="next-btn" id="startBtn">Русич, дарова →</button>${giftBtn}`;
+    cta = `<button type="button" class="next-btn" id="startBtn">Русич, дарова →</button>${duo}`;
   }
   const winNote = S.done || S.base > 0
     ? `<div class="title-stats"><span class="stat-chip"><b>${S.base}</b> база из 130</span><span class="stat-chip"><b>${S.games.length}/12</b> мини-игр</span><span class="stat-chip"><b>${S.cards.length}/13</b> фраз</span></div>` : '';
@@ -858,6 +908,7 @@ function renderTitle() {
     renderPrologue();
   };
   const gb = $('#giftBtn'); if (gb) gb.onclick = () => { sfx('click'); renderFinale(); };
+  const hb = $('#hubBtn'); if (hb) hb.onclick = () => { sfx('click'); openHub(); };
   const cb = $('#colBtn'); if (cb) cb.onclick = () => { sfx('click'); openCollection(); };
   const rb = $('#restartBtn'); if (rb) rb.onclick = () => {
     if (confirm('Начать заново? База, фразы и прогресс сотрутся.')) { resetSave(); renderTitle(); }
@@ -1094,20 +1145,21 @@ function mgLater(fn, ms) { const id = setTimeout(() => { if (MG) fn(); }, ms); M
 function mgOnCleanup(fn) { if (MG) MG.cleanups.push(fn); }
 function mgHud(prog, time) { const p = $('#mgProg'), t = $('#mgTime'); if (p && prog !== undefined) p.textContent = prog; if (t && time !== undefined) t.textContent = time; }
 
-function openMinigame(idx) {
+function openMinigame(idx, opts) {
+  const free = !!(opts && opts.free);
   const ch = CHAPTERS[idx], gm = ch.game, def = MG_DEFS[gm.id];
   mgCloseOverlay(); closeOverlay(); closeLightbox(); stopVoice();
-  view = 'mg';
+  view = free ? 'hubplay' : 'mg';
   const ov = document.createElement('div'); ov.className = 'mg-overlay'; ov.id = 'mgOverlay';
   ov.innerHTML = `<div class="mg-panel" role="dialog" aria-modal="true" aria-label="${esc(gm.name)}">
-    <div class="mg-top"><div class="mg-title">${gm.icon} ${esc(gm.name)}</div><button type="button" class="mg-skip" id="mgSkip">Пропустить →</button></div>
+    <div class="mg-top"><div class="mg-title">${gm.icon} ${esc(gm.name)}</div><button type="button" class="mg-skip" id="mgSkip">${free ? '← Все мини-игры' : 'Пропустить →'}</button></div>
     <div class="mg-hud"><span id="mgProg"></span><span id="mgTime"></span></div>
     <div class="mg-stage" id="mgStage"></div>
     <div class="mg-foot" id="mgFoot">${esc(gm.hint)}</div>
     <div class="mg-result hidden" id="mgResult"></div>
   </div>`;
   document.body.appendChild(ov);
-  MG = { idx, def, timers: [], timeouts: [], cleanups: [], done: false, raf: 0, canvas: null, ctx: null, RES: 1, W: 360, H: 460, keys: {}, onKey: null, onKeyUp: null, state: null };
+  MG = { idx, def, mode: free ? 'free' : 'chapter', timers: [], timeouts: [], cleanups: [], done: false, raf: 0, canvas: null, ctx: null, RES: 1, W: 360, H: 460, keys: {}, onKey: null, onKeyUp: null, state: null };
   MG.loop = (fn) => {
     let last = performance.now();
     const tick = (t) => {
@@ -1120,9 +1172,10 @@ function openMinigame(idx) {
     MG.raf = requestAnimationFrame(tick);
   };
   $('#mgSkip').onclick = () => {
-    if (!MG) return;
-    if (MG.done) return;
-    const i = MG.idx; mgCloseOverlay(); completeChapter(i, false);
+    if (!MG || MG.done) return;
+    const i = MG.idx, free = MG.mode === 'free';
+    mgCloseOverlay();
+    if (free) openHub(); else completeChapter(i, false);
   };
   def.start();
 }
@@ -1175,6 +1228,14 @@ function mgWin(text, sub) {
   if (!MG || MG.done) return;
   MG.done = true; mgStopTimers(); mgHideStage(); sfx('win');
   const r = $('#mgResult'); r.classList.remove('hidden');
+  const free = MG.mode === 'free';
+  if (free) {
+    r.innerHTML = `<div class="mgr-emoji">🏆</div><div class="mgr-title">${esc(text || 'Готово!')}</div>${sub ? `<div class="mgr-sub">${esc(sub)}</div>` : ''}
+      <div class="mgr-btns"><button type="button" class="next-btn" id="mgWinBtn" style="margin-top:12px">Ещё раз</button><button type="button" class="ghost" id="mgHubBtn">← Все мини-игры</button></div>`;
+    $('#mgWinBtn').onclick = () => { if (!MG) return; const i = MG.idx; mgCloseOverlay(); openMinigame(i, { free: true }); };
+    $('#mgHubBtn').onclick = () => { mgCloseOverlay(); openHub(); };
+    return;
+  }
   r.innerHTML = `<div class="mgr-emoji">🏆</div><div class="mgr-title">${esc(text || 'Готово!')}</div>${sub ? `<div class="mgr-sub">${esc(sub)}</div>` : ''}
     <div class="mgr-prize">+10 базы · фраза в коллекцию</div>
     <div class="mgr-btns"><button type="button" class="next-btn" id="mgWinBtn" style="margin-top:12px">Забрать →</button></div>`;
@@ -1184,11 +1245,13 @@ function mgFail(text, sub) {
   if (!MG || MG.done) return;
   MG.done = true; mgStopTimers(); mgHideStage(); sfx('wrong');
   const r = $('#mgResult'); r.classList.remove('hidden');
+  const free = MG.mode === 'free';
+  const second = free ? `<button type="button" class="ghost" id="mgSkip2">← Все мини-игры</button>` : `<button type="button" class="ghost" id="mgSkip2">Пропустить →</button>`;
   r.innerHTML = `<div class="mgr-emoji">😅</div><div class="mgr-title">${esc(text || 'Почти!')}</div>${sub ? `<div class="mgr-sub">${esc(sub)}</div>` : ''}
-    <div class="mgr-btns"><button type="button" class="next-btn" id="mgRetryBtn" style="margin-top:12px">Ещё раз</button><button type="button" class="ghost" id="mgSkip2">Пропустить →</button></div>`;
+    <div class="mgr-btns"><button type="button" class="next-btn" id="mgRetryBtn" style="margin-top:12px">Ещё раз</button>${second}</div>`;
   const i = MG.idx;
-  $('#mgRetryBtn').onclick = () => { mgCloseOverlay(); openMinigame(i); };
-  $('#mgSkip2').onclick = () => { mgCloseOverlay(); completeChapter(i, false); };
+  $('#mgRetryBtn').onclick = () => { mgCloseOverlay(); openMinigame(i, free ? { free: true } : undefined); };
+  $('#mgSkip2').onclick = () => { mgCloseOverlay(); if (free) openHub(); else completeChapter(i, false); };
 }
 
 /* global keys while mini-game is open */
@@ -1742,6 +1805,200 @@ dial: {
       ctx.fillText('Останови стрелку на золотой десятке · тап или пробел', W / 2, 22);
       if (st.msg) { ctx.fillStyle = 'rgba(8,19,31,.85)'; mgRR(ctx, W / 2 - 95, Hh - 42, 190, 28, 10); ctx.fill(); ctx.fillStyle = '#ffd7b0'; ctx.font = '700 12px -apple-system, Arial, sans-serif'; ctx.fillText(st.msg, W / 2, Hh - 27); }
     });
+  }
+},
+
+/* 13. женский спавнер */
+spawner: {
+  start() {
+    mgCanvas();
+    const W = MG.W, H = MG.H;
+    const st = MG.state = { girls: [], got: 0, need: 10, time: 22, spawnIn: 420, flash: [0, 0, 0, 0], hearts: [], miss: 0, t: 0 };
+    const COL = [45, 135, 225, 315];
+    const emo = ['👩', '👩🏻', '👩🏼', '👩🏽', '👱‍♀️', '👩‍🦰', '👩‍🦱', '👩‍🦳'];
+    const zoneTop = 116, zoneBot = 172, zoneMid = 144;
+    const tryLane = (lane) => {
+      if (!MG || MG.done) return;
+      if (lane < 0 || lane > 3) return;
+      st.flash[lane] = 10;
+      const inZone = st.girls.filter((g) => !g.dead && g.lane === lane && g.y >= zoneTop - 16 && g.y <= zoneBot + 8);
+      if (!inZone.length) { sfx('click'); return; }
+      const g = inZone.sort((a, b) => Math.abs(a.y - zoneMid) - Math.abs(b.y - zoneMid))[0];
+      g.dead = true; st.got++;
+      st.hearts.push({ x: g.x, y: g.y, life: 18 });
+      sfx('pickup');
+      mgHud(`🚐 ${st.got}/${st.need}`, `⏱ ${Math.ceil(st.time)} с`);
+      if (st.got >= st.need) mgWin('Женский спавнер!', 'Десять прекрасных пассажирок — и всё это за одну остановку.');
+    };
+    MG.pointer({ down: (p) => { tryLane(clamp(Math.floor(p.x / (W / 4)), 0, 3)); } });
+    MG.onKey = (e) => { if (e.key >= '1' && e.key <= '4') { e.preventDefault(); tryLane(+e.key - 1); } };
+    mgEvery(100, () => {
+      if (MG.done) return;
+      st.time -= 0.1;
+      if (st.time <= 0) { st.time = 0; mgFail('Не всех успели посадить', `Поймано ${st.got} из ${st.need}. Ещё разок — и маршрутка будет полна!`); return; }
+      mgHud(`🚐 ${st.got}/${st.need}`, `⏱ ${Math.ceil(st.time)} с`);
+    });
+    MG.loop((dt) => {
+      if (MG.done) return;
+      st.t += dt;
+      st.spawnIn -= 16.67 * dt;
+      if (st.spawnIn <= 0) {
+        const lane = Math.floor(Math.random() * 4);
+        st.girls.push({ lane, y: H + 24, emoji: pick(emo), speed: rand(1.05, 1.45), ph: rand(0, 6.28) });
+        st.spawnIn = rand(560, 800);
+      }
+      for (const g of st.girls) {
+        if (g.dead) continue;
+        g.y -= g.speed * dt;
+        g.x = COL[g.lane] + Math.sin(g.y * 0.028 + g.ph) * 9;
+        if (g.y < 92) { g.dead = true; st.miss++; }
+      }
+      st.girls = st.girls.filter((g) => !g.dead);
+      for (const f of st.hearts) f.life -= dt;
+      st.hearts = st.hearts.filter((f) => f.life > 0);
+      for (let i = 0; i < 4; i++) if (st.flash[i] > 0) st.flash[i] -= dt;
+
+      const ctx = MG.ctx; ctx.setTransform(MG.RES, 0, 0, MG.RES, 0, 0);
+      const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#10202f'); bg.addColorStop(0.55, '#17324a'); bg.addColorStop(1, '#1c3a37');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      // road & kerbs
+      ctx.fillStyle = '#1b2430'; ctx.fillRect(14, 96, W - 28, H - 96);
+      ctx.fillStyle = '#2b5a4a'; ctx.fillRect(0, 96, 14, H - 96); ctx.fillRect(W - 14, 96, 14, H - 96);
+      for (let i = 0; i < 4; i++) if (st.flash[i] > 0) { ctx.fillStyle = `rgba(255,201,138,${st.flash[i] / 10 * 0.16})`; ctx.fillRect(i * 90, 96, 90, H - 96); }
+      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 3; ctx.setLineDash([16, 18]); ctx.lineDashOffset = (st.t * 3) % 34;
+      for (const lx of [90, 180, 270]) { ctx.beginPath(); ctx.moveTo(lx, 100); ctx.lineTo(lx, H); ctx.stroke(); }
+      ctx.setLineDash([]);
+      // bus
+      ctx.fillStyle = 'rgba(0,0,0,.28)'; mgRR(ctx, 62, 67, 236, 22, 12); ctx.fill();
+      const gb = ctx.createLinearGradient(0, 14, 0, 82); gb.addColorStop(0, '#ffd27a'); gb.addColorStop(1, '#f0a53c');
+      ctx.fillStyle = gb; mgRR(ctx, 58, 14, 244, 66, 16); ctx.fill();
+      ctx.fillStyle = '#1b2632'; mgRR(ctx, 70, 24, 44, 24, 6); ctx.fill(); mgRR(ctx, 120, 24, 44, 24, 6); ctx.fill(); mgRR(ctx, 190, 24, 44, 24, 6); ctx.fill(); mgRR(ctx, 240, 24, 46, 24, 6); ctx.fill();
+      ctx.fillStyle = '#16222f'; mgRR(ctx, 170, 22, 14, 56, 4); ctx.fill();
+      ctx.fillStyle = '#12202e'; ctx.beginPath(); ctx.arc(98, 82, 11, 0, 7); ctx.arc(262, 82, 11, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffe7c4'; ctx.beginPath(); ctx.arc(98, 82, 4, 0, 7); ctx.arc(262, 82, 4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#5a2a0c'; ctx.font = '800 10px -apple-system, Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('МАРШРУТКА · 13', 74, 62);
+      ctx.textAlign = 'center'; ctx.font = `15px ${EMOJI}`; ctx.fillText('🚐', 282, 62);
+      // landing zone
+      const zg = ctx.createLinearGradient(0, zoneTop, 0, zoneBot); zg.addColorStop(0, 'rgba(255,155,90,.05)'); zg.addColorStop(0.5, 'rgba(255,155,90,.2)'); zg.addColorStop(1, 'rgba(255,155,90,.05)');
+      ctx.fillStyle = zg; ctx.fillRect(14, zoneTop, W - 28, zoneBot - zoneTop);
+      ctx.strokeStyle = 'rgba(255,201,138,.7)'; ctx.lineWidth = 1.5; ctx.strokeRect(14.5, zoneTop + 0.5, W - 29, zoneBot - zoneTop - 1);
+      ctx.fillStyle = 'rgba(255,231,196,.85)'; ctx.font = '800 9px -apple-system, Arial, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText('ЗОНА ПОСАДКИ ♥', W - 20, zoneTop - 9);
+      // girls
+      for (const g of st.girls) {
+        const inZone = g.y >= zoneTop - 8 && g.y <= zoneBot + 4;
+        if (inZone) { ctx.fillStyle = 'rgba(255,201,138,.26)'; ctx.beginPath(); ctx.arc(g.x, g.y - 2, 26, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,201,138,.85)'; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.font = `30px ${EMOJI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(g.emoji, g.x, g.y);
+      }
+      // hearts
+      for (const f of st.hearts) { ctx.globalAlpha = clamp(f.life / 18, 0, 1); ctx.fillStyle = '#ff9b9b'; ctx.font = '18px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♥', f.x, f.y - (18 - f.life) * 2.4); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.font = '700 10px -apple-system, Arial, sans-serif'; ctx.textAlign = 'center';
+      for (let i = 0; i < 4; i++) ctx.fillText(String(i + 1), i * 90 + 45, H - 10);
+    });
+    mgHud('🚐 0/10', '⏱ 22 с');
+  }
+},
+
+/* 14. микропластик в яичках */
+plastic: {
+  start() {
+    mgCanvas();
+    const W = MG.W, H = MG.H;
+    const cx = W / 2, cy = H / 2 + 6, R = Math.min(W, H) * 0.37;
+    const st = MG.state = { parts: [], cells: [], got: 0, need: 10, time: 22, mistakes: 0, pops: [], t: 0 };
+    const pcols = ['#ff8fa3', '#7fd6ff', '#ffd27a', '#c7a8ff', '#8ef0b8', '#ffb37a'];
+    for (let i = 0; i < 11; i++) {
+      const a = rand(0, 6.28), r = Math.sqrt(Math.random()) * R * 0.8;
+      const p = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, vx: rand(-0.95, 0.95), vy: rand(-0.95, 0.95), type: i % 3, col: pick(pcols), ang: rand(0, 6.28), spin: rand(-0.035, 0.035), dead: false, size: rand(6.5, 9.5), ph: rand(0, 6.28) };
+      if (Math.abs(p.vx) + Math.abs(p.vy) < 0.5) { p.vx = 0.7 * (Math.random() < 0.5 ? -1 : 1); p.vy = 0.6; }
+      st.parts.push(p);
+    }
+    for (let i = 0; i < 5; i++) {
+      const a = rand(0, 6.28), r = Math.sqrt(Math.random()) * R * 0.78;
+      st.cells.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, vx: rand(-0.4, 0.4), vy: rand(-0.4, 0.4), r: rand(13, 17), dead: false, pulse: rand(0, 6.28), hue: pick(['#6ad690', '#8fdc8a', '#5fd0c8']) });
+    }
+    const bounce = (o, lim, dt) => {
+      o.x += o.vx * dt; o.y += o.vy * dt;
+      const dx = o.x - cx, dy = o.y - cy, d = Math.hypot(dx, dy);
+      if (d > lim) { const nx = dx / d, ny = dy / d; o.x = cx + nx * lim; o.y = cy + ny * lim; const dot = o.vx * nx + o.vy * ny; if (dot > 0) { o.vx -= 2 * dot * nx; o.vy -= 2 * dot * ny; } }
+    };
+    MG.pointer({ down: (p) => {
+      if (!MG || MG.done) return;
+      let hit = null, best = 30;
+      for (const o of st.parts) { if (o.dead) continue; const d = Math.hypot(p.x - o.x, p.y - o.y); if (d < best) { best = d; hit = o; } }
+      if (hit) {
+        hit.dead = true; st.got++; st.pops.push({ x: hit.x, y: hit.y, life: 16, col: hit.col });
+        sfx('pickup'); mgHud(`🔬 ${st.got}/${st.need}`, `⏱ ${Math.ceil(st.time)} с`);
+        if (st.got >= st.need) { mgWin('Микропластик выловлен!', 'Идеальная научка. Согласен полностью.'); return; }
+        return;
+      }
+      for (const c of st.cells) {
+        if (c.dead) continue;
+        if (Math.hypot(p.x - c.x, p.y - c.y) <= c.r + 12) { c.dead = true; st.mistakes++; sfx('wrong'); st.pops.push({ x: c.x, y: c.y, life: 18, col: '#ff7a5a', cell: true }); return; }
+      }
+      st.pops.push({ x: p.x, y: p.y, life: 8, col: '#ffffff' });
+    } });
+    mgEvery(100, () => {
+      if (MG.done) return;
+      st.time -= 0.1;
+      if (st.time <= 0) { st.time = 0; mgFail('Образец не очищен', `Выловлено ${st.got} из ${st.need}. Попробуй ещё — микропластик никуда не денется.`); return; }
+      mgHud(`🔬 ${st.got}/${st.need}`, `⏱ ${Math.ceil(st.time)} с`);
+    });
+    MG.loop((dt) => {
+      if (MG.done) return;
+      st.t += dt;
+      for (const o of st.parts) { if (o.dead) continue; bounce(o, R * 0.84, dt); o.ang += o.spin * dt; }
+      for (const c of st.cells) { if (c.dead) continue; bounce(c, R * 0.72, dt); c.pulse += 0.05 * dt; }
+      for (const q of st.pops) q.life -= dt;
+      st.pops = st.pops.filter((q) => q.life > 0);
+
+      const ctx = MG.ctx; ctx.setTransform(MG.RES, 0, 0, MG.RES, 0, 0);
+      ctx.fillStyle = '#07121f'; ctx.fillRect(0, 0, W, H);
+      const lg = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R + 26); lg.addColorStop(0, 'rgba(70,150,150,.35)'); lg.addColorStop(0.7, 'rgba(30,80,95,.25)'); lg.addColorStop(1, 'rgba(8,19,31,0)');
+      ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#0d2634'; ctx.beginPath(); ctx.arc(cx, cy, R + 14, 0, 7); ctx.fill();
+      ctx.fillStyle = '#12384a'; ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.fill();
+      const dg = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, 8, cx, cy, R); dg.addColorStop(0, '#1f5a68'); dg.addColorStop(1, '#0f3244');
+      ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(160,230,225,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+      ctx.strokeStyle = 'rgba(160,230,225,.16)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.55, 0, 7); ctx.stroke();
+      // healthy cells
+      for (const c of st.cells) {
+        if (c.dead) continue;
+        const pr = c.r + Math.sin(c.pulse) * 1.2;
+        const cg = ctx.createRadialGradient(c.x - pr * 0.3, c.y - pr * 0.3, 2, c.x, c.y, pr); cg.addColorStop(0, '#c9f5d4'); cg.addColorStop(0.55, c.hue); cg.addColorStop(1, 'rgba(40,110,90,.75)');
+        ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(c.x, c.y, pr, 0, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(210,255,225,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = 'rgba(15,70,55,.6)'; ctx.beginPath(); ctx.arc(c.x + 2, c.y + 2, pr * 0.32, 0, 7); ctx.fill();
+      }
+      // microplastic
+      for (const o of st.parts) {
+        if (o.dead) continue;
+        const tw = 0.65 + 0.35 * Math.sin(st.t * 0.12 + o.ph);
+        ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.ang);
+        ctx.shadowColor = o.col; ctx.shadowBlur = 10 * tw; ctx.fillStyle = o.col; ctx.strokeStyle = o.col;
+        if (o.type === 0) { ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-o.size, 0); ctx.quadraticCurveTo(0, -5, o.size, 0); ctx.stroke(); }
+        else if (o.type === 1) { ctx.beginPath(); ctx.arc(0, 0, o.size * 0.72, 0, 7); ctx.fill(); ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(-o.size * 0.22, -o.size * 0.22, o.size * 0.2, 0, 7); ctx.fill(); }
+        else { ctx.beginPath(); ctx.moveTo(-o.size, o.size * 0.6); ctx.lineTo(o.size * 0.9, o.size * 0.5); ctx.lineTo(-o.size * 0.2, -o.size * 0.8); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(-o.size * 0.1, -o.size * 0.2, o.size * 0.16, 0, 7); ctx.fill(); }
+        ctx.restore();
+      }
+      for (const q of st.pops) {
+        const k = q.life / (q.cell ? 18 : 16);
+        ctx.globalAlpha = clamp(k, 0, 1); ctx.strokeStyle = q.col; ctx.lineWidth = 2.5;
+        if (q.cell) { ctx.beginPath(); ctx.arc(q.x, q.y, 14 + (18 - q.life) * 2.2, 0, 7); ctx.stroke(); }
+        else { ctx.beginPath(); ctx.arc(q.x, q.y, 8 + (16 - q.life) * 2.4, 0, 7); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '700 10px -apple-system, Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('ОБРАЗЕЦ · 400×', 14, 20);
+      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillText('клеток задето: ' + st.mistakes, W - 14, H - 14);
+      const vg = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, Math.max(W, H) * 0.72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,6,12,.6)');
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    });
+    mgHud('🔬 0/10', '⏱ 22 с');
   }
 }
 };
