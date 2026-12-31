@@ -90,6 +90,9 @@ button.pill:active{transform:scale(.96)}
 .title-cta{margin-top:16px;display:flex;flex-direction:column;gap:9px}
 .title-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .title-row .ghost{padding:13px 6px;font-size:13.5px;white-space:nowrap;width:100%}
+.hike-title-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;font-size:14px;color:#ffe3c4;border-color:rgba(255,201,138,.34);background:rgba(255,155,90,.09)}
+.hike-title-btn:hover{background:rgba(255,155,90,.16)}
+.hike-title-tag{font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#24130a;background:var(--accent2);border-radius:999px;padding:3px 7px}
 .title-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:2px}
 .stat-chip{display:inline-flex;align-items:baseline;gap:5px;padding:7px 11px;border-radius:12px;background:rgba(255,255,255,.055);
   border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--muted)}
@@ -256,6 +259,54 @@ button.pill:active{transform:scale(.96)}
 .hub-check{font-size:14px;line-height:1;color:#1f7a5a;font-weight:800}
 .hub-play{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1b2632;color:#ffc98a;font-size:12px;padding-left:2px}
 .hub-card.ok .hub-play{background:#1f7a5a;color:#fff}
+.hub-card.hike-card{background:linear-gradient(135deg,#1c2b3f,#122033);color:#f3e8d4;border:1px solid rgba(255,201,138,.4);margin-bottom:4px;box-shadow:0 16px 28px -16px rgba(0,0,0,.9)}
+.hub-card.hike-card:hover{box-shadow:0 20px 34px -16px rgba(0,0,0,.95)}
+.hub-card.hike-card .hub-ico{background:#ff9b5a;color:#24130a}
+.hub-card.hike-card .hub-name{color:#fbf1de}
+.hub-card.hike-card .hub-desc{color:#c7d4dd;-webkit-line-clamp:3}
+.hub-card.hike-card .hub-state{color:#ffc98a}
+.hub-card.hike-card .hub-play{background:rgba(255,155,90,.25);color:#ffd9b5;font-size:14px}
+.hub-badge{display:inline-flex;align-items:center;gap:4px;font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#24130a;background:#ffc98a;border-radius:999px;padding:3px 7px;margin-left:6px;vertical-align:middle}
+
+/* ================== roguelike hike ================== */
+.hike-layer{position:fixed;inset:0;z-index:76;background:radial-gradient(800px 600px at 80% 0%,rgba(255,145,80,.14),transparent 60%),linear-gradient(180deg,#08131f,#0a1725);
+  display:flex;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fade .2s both}
+.hike-shell{width:100%;max-width:470px;margin:auto;display:flex;flex-direction:column;gap:8px}
+.hike-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hike-brand{font-family:var(--serif);font-weight:700;font-size:20px;color:#fbf1de;letter-spacing:.01em;line-height:1.05}
+.hike-brand small{display:block;font:800 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);margin-top:4px}
+.hike-stats{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.hike-stat{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 9px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#f3e8d4;font:800 12.5px/1 var(--sans);white-space:nowrap}
+.hike-stat b{color:var(--accent2)}
+.hike-menu-btn{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--text);border-radius:11px;height:32px;padding:0 10px;font:700 12px/1 var(--sans);cursor:pointer}
+.hike-menu-btn:hover{background:rgba(255,255,255,.12)}
+.hike-obj{font-size:12.5px;line-height:1.4;color:#d5e0e8;background:rgba(255,155,90,.09);border:1px solid rgba(255,155,90,.28);border-radius:12px;padding:8px 11px}
+.hike-obj b{color:var(--accent2)}
+.hike-stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.13);box-shadow:0 18px 38px -20px rgba(0,0,0,.85);background:#0b1826}
+#hikeCanvas{display:block;width:100%;aspect-ratio:352/288;height:auto;touch-action:none}
+.hike-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;line-height:1.3;color:var(--muted);padding:0 2px}
+.hike-log{min-height:38px;font-size:13px;line-height:1.4;color:#f3e8d4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:7px 11px;display:flex;align-items:center}
+.hike-log.flash{animation:hikeLogFlash .4s ease}
+@keyframes hikeLogFlash{from{background:rgba(255,155,90,.24)}to{background:rgba(255,255,255,.05)}}
+.hike-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hike-hint{flex:1;font-size:11px;line-height:1.45;color:var(--muted)}
+.hike-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px);gap:5px;flex:0 0 auto}
+.hike-dir{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f3e8d4;border-radius:12px;font-size:15px;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
+.hike-dir:active{background:rgba(255,155,90,.28);transform:scale(.95)}
+.hd-up{grid-column:2;grid-row:1}.hd-left{grid-column:1;grid-row:2}.hd-down{grid-column:2;grid-row:2}.hd-right{grid-column:3;grid-row:2}
+.hike-event{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:14px 12px;background:rgba(4,10,16,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);overflow-y:auto;animation:fade .18s both}
+.hike-event.hidden{display:none}
+.hike-modal{width:100%;max-width:400px;margin:auto;max-height:calc(100dvh - 28px);overflow-y:auto;background:linear-gradient(160deg,#13283c,#0b1a2a);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 14px 14px;box-shadow:0 24px 50px -18px #000;text-align:center}
+.hike-event-k{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+.hike-event-title{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.12;color:#fbf1de;margin:5px 0 6px;text-wrap:balance}
+.hike-event-text{font-size:13px;line-height:1.5;color:#c7d4dd}
+.hike-event-opts{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.hike-event-opts .opt{width:100%;padding:10px 11px;font-size:13.5px}
+.hike-event-opts .opt small{display:block;font-weight:600;font-size:11px;color:#5a6572;margin-top:2px}
+.hike-event-opts .next-btn{margin-top:0}
+.hike-rewards .opt .opt-ico{font-size:19px;flex:0 0 auto;width:24px;text-align:center}
+.hike-rewards .opt span:last-child{display:flex;flex-direction:column;text-align:left}
+.hike-event-opts .ghost{padding:11px 14px;font-size:13.5px}
 
 /* minigame overlay */
 .mg-overlay{position:fixed;inset:0;z-index:70;background:rgba(4,10,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -743,9 +794,14 @@ function openHub() {
   $('#overlay').innerHTML = `<div class="overlay" id="ov">
     <div class="modal-panel hub-panel" role="dialog" aria-modal="true" aria-label="Все мини-игры">
       <div class="modal-head">
-        <div><h2 class="modal-title">Все мини-игры</h2><div class="modal-sub">${games.length} штук · пройдено ${done} из ${games.length} · выбирай любую и играй сразу</div></div>
+        <div><h2 class="modal-title">Все мини-игры</h2><div class="modal-sub">${games.length} мини-игр + рогалик «Поход в горы» · мини-игр пройдено ${done} из ${games.length}</div></div>
         <button type="button" class="xbtn" id="ovClose" aria-label="Закрыть">×</button>
       </div>
+      <button type="button" class="hub-card hike-card" id="hubHikeBtn">
+        <span class="hub-ico">🏔</span>
+        <span class="hub-main"><span class="hub-name">Поход в горы <span class="hub-badge">roguelike</span></span><span class="hub-desc">4 яруса до вершины: собирай снаряжение и сферы, бейся с комарами и тучками, выбирай награды на привале. Одна жизнь на поход!</span><span class="hub-state">${hikeRec.wins ? 'побед: ' + hikeRec.wins + ' · рекорд ' + hikeRec.bestHeight + ' м' : 'рекорд высоты: ' + hikeRec.bestHeight + ' м'}</span></span>
+        <span class="hub-side"><span class="hub-play">▶</span></span>
+      </button>
       <div class="hub-grid">${games.map(({ ch, i }) => {
         const gm = ch.game, ok = S.games.includes(i);
         return `<button type="button" class="hub-card${ok ? ' ok' : ''}" data-game="${i}">
@@ -758,7 +814,8 @@ function openHub() {
   </div>`;
   $('#ov').onclick = (e) => { if (e.target.id === 'ov') closeOverlay(); };
   $('#ovClose').onclick = closeOverlay;
-  $$('.hub-card').forEach((c) => {
+  const hh = $('#hubHikeBtn'); if (hh) hh.onclick = () => { sfx('click'); closeOverlay(); openHike(); };
+  $$('.hub-card[data-game]').forEach((c) => {
     c.onclick = () => { sfx('click'); const idx = +c.dataset.game; closeOverlay(); openMinigame(idx, { free: true }); };
   });
 }
@@ -870,14 +927,15 @@ function renderTitle() {
   const giftBtn = `<button type="button" class="ghost" id="giftBtn">🎁 Письмо и диплом</button>`;
   const hubBtn = `<button type="button" class="ghost" id="hubBtn">🎮 Все мини-игры</button>`;
   const duo = `<div class="title-row">${giftBtn}${hubBtn}</div>`;
+  const hikeBtn = `<button type="button" class="ghost hike-title-btn" id="hikeBtn">🏔 Поход в горы <span class="hike-title-tag">рогалик</span></button>`;
   let cta = '';
   if (S.done) {
-    cta = `<button type="button" class="next-btn" id="startBtn">Открыть диплом →</button>${duo}${colBtn}<button type="button" class="link-btn" id="restartBtn">Пройти заново</button>`;
+    cta = `<button type="button" class="next-btn" id="startBtn">Открыть диплом →</button>${duo}${hikeBtn}${colBtn}<button type="button" class="link-btn" id="restartBtn">Пройти заново</button>`;
   } else if (S.next > 0) {
     const label = S.next >= 13 ? 'Продолжить: финал →' : `Продолжить: глава ${S.next + 1} из ${CHAPTERS.length} →`;
-    cta = `<button type="button" class="next-btn" id="startBtn">${label}</button>${duo}${colBtn}<button type="button" class="link-btn" id="restartBtn">Начать заново</button>`;
+    cta = `<button type="button" class="next-btn" id="startBtn">${label}</button>${duo}${hikeBtn}${colBtn}<button type="button" class="link-btn" id="restartBtn">Начать заново</button>`;
   } else {
-    cta = `<button type="button" class="next-btn" id="startBtn">Русич, дарова →</button>${duo}`;
+    cta = `<button type="button" class="next-btn" id="startBtn">Русич, дарова →</button>${duo}${hikeBtn}`;
   }
   const winNote = S.done || S.base > 0
     ? `<div class="title-stats"><span class="stat-chip"><b>${S.base}</b> база из 130</span><span class="stat-chip"><b>${S.games.length}/12</b> мини-игр</span><span class="stat-chip"><b>${S.cards.length}/13</b> фраз</span></div>` : '';
@@ -909,6 +967,7 @@ function renderTitle() {
   };
   const gb = $('#giftBtn'); if (gb) gb.onclick = () => { sfx('click'); renderFinale(); };
   const hb = $('#hubBtn'); if (hb) hb.onclick = () => { sfx('click'); openHub(); };
+  const hkb = $('#hikeBtn'); if (hkb) hkb.onclick = () => { sfx('click'); openHike(); };
   const cb = $('#colBtn'); if (cb) cb.onclick = () => { sfx('click'); openCollection(); };
   const rb = $('#restartBtn'); if (rb) rb.onclick = () => {
     if (confirm('Начать заново? База, фразы и прогресс сотрутся.')) { resetSave(); renderTitle(); }
@@ -2003,7 +2062,443 @@ plastic: {
 }
 };
 
+/* ================== ROGUELIKE HIKE ================== */
+const HIKE_KEY = 'rusik_hike_v1';
+let hikeRec = { bestHeight: 0, bestBase: 0, wins: 0, runs: 0 };
+let hike = null, hikeRaf = 0;
+const HIKE_GW = 11, HIKE_GH = 9, HIKE_CG = 32;
+const HIKE_PAL = [
+  { bg: '#0c1f1a', floor: '#16342c', floor2: '#19392f', wall: '#2b5442', accent: '#8fe0a8' },
+  { bg: '#131b29', floor: '#1c2b3c', floor2: '#203146', wall: '#3d4f66', accent: '#ffc98a' },
+  { bg: '#0e1a2c', floor: '#1a2f47', floor2: '#1e3550', wall: '#5b7896', accent: '#cfe9ff' },
+  { bg: '#151128', floor: '#282045', floor2: '#2d254d', wall: '#5a4a7a', accent: '#ffd18a' }
+];
+const HIKE_LEVELS = [
+  { name: 'Лес у подножия', alt: 400, keyWord: 'снаряжение', keys: [['🛌', 'спальник'], ['🧘', 'пенка'], ['⛺', 'тент']], objective: 'Собери снаряжение: спальник, пенку и тент', enemies: 2, enemyKinds: ['mosq'], events: 2, foods: 2, orbs: 2 },
+  { name: 'Камни и родник', alt: 1500, keyWord: 'сферы', keys: [['🔵', 'синяя сфера'], ['🟢', 'зелёная сфера'], ['🟣', 'фиолетовая сфера']], objective: 'Собери 3 сферы', enemies: 3, enemyKinds: ['mosq', 'cloud'], events: 2, foods: 2, orbs: 2 },
+  { name: 'Снежные склоны', alt: 2700, keyWord: 'сферы', keys: [['🔵', 'сфера'], ['🟢', 'сфера'], ['🟠', 'сфера']], objective: 'Собери 3 сферы', enemies: 3, enemyKinds: ['cloud', 'whirl', 'mosq'], events: 1, foods: 2, orbs: 3 },
+  { name: 'Вершина', alt: 3800, keyWord: 'сферы', keys: [['🔵', 'сфера'], ['🟢', 'сфера'], ['🔴', 'сфера']], objective: 'Собери 3 сферы и дойди до вершины — из них получатся чётки', enemies: 4, enemyKinds: ['whirl', 'cloud', 'mosq'], events: 1, foods: 2, orbs: 2 }
+];
+const HIKE_ENEMIES = {
+  mosq: { name: 'Комары', icon: '🦟', hp: 2, dmg: 1 },
+  cloud: { name: 'Тучка-дождь', icon: '🌧️', hp: 3, dmg: 1 },
+  whirl: { name: 'СДВГ-вихрь', icon: '🌪️', hp: 4, dmg: 2 }
+};
+const HIKE_EVENTS = [
+  { icon: '🔥', title: 'Привал у костра', text: '«Главное, чтоб была баня, куда мы все влезем». Бани нет, зато костёр. Что делаешь?', options: [
+    { label: 'Погреться у огня (+3 энергии)', apply() { hike.hp = Math.min(hike.maxHp, hike.hp + 3); } },
+    { label: '«Харош мужик» (+2 базы)', apply() { hike.base += 2; } }
+  ] },
+  { icon: '💸', title: 'Находка: 240 рублей', text: 'Под камнем лежат 240 рублей. Похоже, Влад опять перевёл не туда.', options: [
+    { label: 'Вернуть с процентами (+3 базы)', apply() { hike.base += 3; } },
+    { label: 'Оставить себе (+3 энергии)', apply() { hike.hp = Math.min(hike.maxHp, hike.hp + 3); } }
+  ] },
+  { icon: '🧖', title: 'Баня на склоне', text: 'Прямо у тропы — баня. Топится жарко, но планы на 8-е ещё в силе.', options: [
+    { label: 'Зайти попариться (+5 энергии)', apply() { hike.hp = Math.min(hike.maxHp, hike.hp + 5); } },
+    { label: '«В баню 7-го я не хочу» (+1 база)', apply() { hike.base += 1; } }
+  ] },
+  { icon: '🪟', title: 'Окно в мир', text: 'Ветер распахнул ставень: видно весь склон до самого перевала.', options: [
+    { label: 'Посмотреть (открыть карту целиком)', apply() { hike.explore = hike.explore.map((row) => row.map(() => true)); } },
+    { label: 'Прорубить микро окно (+2 базы)', apply() { hike.base += 2; } }
+  ] }
+];
+function loadHikeRec() {
+  try { const d = JSON.parse(localStorage.getItem(HIKE_KEY) || 'null'); if (d) { hikeRec.bestHeight = Math.max(0, +d.bestHeight || 0); hikeRec.bestBase = Math.max(0, +d.bestBase || 0); hikeRec.wins = Math.max(0, +d.wins || 0); hikeRec.runs = Math.max(0, +d.runs || 0); } } catch (e) {}
+}
+function saveHikeRec() { try { localStorage.setItem(HIKE_KEY, JSON.stringify(hikeRec)); } catch (e) {} }
+
+function hikeBFS(grid, start) {
+  const vis = Array.from({ length: HIKE_GH }, () => Array(HIKE_GW).fill(false));
+  const q = [[start.x, start.y]]; vis[start.y][start.x] = true;
+  while (q.length) {
+    const cur = q.shift();
+    for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = cur[0] + d[0], ny = cur[1] + d[1];
+      if (nx < 0 || ny < 0 || nx >= HIKE_GW || ny >= HIKE_GH) continue;
+      if (vis[ny][nx] || grid[ny][nx] === 1) continue;
+      vis[ny][nx] = true; q.push([nx, ny]);
+    }
+  }
+  return vis;
+}
+
+function openHike() {
+  closeOverlay(); closeLightbox(); mgCloseOverlay(); stopVoice();
+  const layer = document.createElement('div'); layer.className = 'hike-layer'; layer.id = 'hikeLayer';
+  layer.innerHTML = `<div class="hike-shell">
+    <div class="hike-top">
+      <div class="hike-brand">🏔 Поход в горы<small id="hikeLvl">Ярус 1/4 · 400 м</small></div>
+      <div class="hike-stats">
+        <span class="hike-stat">❤️ <b id="hikeHp">10/10</b></span>
+        <span class="hike-stat">⚔️ <b id="hikeAtk">2</b></span>
+        <span class="hike-stat">⚡ <b id="hikeBase">0</b></span>
+        <button type="button" class="hike-menu-btn" id="hikeMenuBtn">Меню</button>
+      </div>
+    </div>
+    <div class="hike-obj" id="hikeObj"></div>
+    <div class="hike-stage">
+      <canvas id="hikeCanvas" aria-label="Карта похода"></canvas>
+      <div class="hike-event hidden" id="hikeEvent"></div>
+    </div>
+    <div class="hike-log" id="hikeLog">Готовься к выходу…</div>
+    <div class="hike-bottom">
+      <div class="hike-hint">Стрелки / WASD / свайп или кнопки. 🚩 — перевал: откроется, когда соберёшь 3 ключевых предмета. Враги бьют в упор — шагни на них первым.</div>
+      <div class="hike-pad">
+        <button type="button" class="hike-dir hd-up" data-dx="0" data-dy="-1" aria-label="Вверх">▲</button>
+        <button type="button" class="hike-dir hd-left" data-dx="-1" data-dy="0" aria-label="Влево">◀</button>
+        <button type="button" class="hike-dir hd-down" data-dx="0" data-dy="1" aria-label="Вниз">▼</button>
+        <button type="button" class="hike-dir hd-right" data-dx="1" data-dy="0" aria-label="Вправо">▶</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(layer);
+  const cv = $('#hikeCanvas'); const r = cv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(cv.width * HIKE_GH / HIKE_GW);
+  hike = { active: true, time: 0, busy: true, over: false, ctx: cv.getContext('2d'), RES: cv.width / (HIKE_GW * HIKE_CG), canvas: cv };
+  $$('.hike-dir').forEach((b) => { b.addEventListener('click', () => { if (hike) hikeMove(+b.dataset.dx, +b.dataset.dy); }); });
+  let sw = null;
+  cv.addEventListener('pointerdown', (e) => { sw = { x: e.clientX, y: e.clientY }; e.preventDefault(); });
+  cv.addEventListener('pointerup', (e) => {
+    if (!hike || !sw || hike.busy) { sw = null; return; }
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return;
+    if (Math.abs(dx) > Math.abs(dy)) hikeMove(dx > 0 ? 1 : -1, 0); else hikeMove(0, dy > 0 ? 1 : -1);
+  });
+  $('#hikeMenuBtn').onclick = () => { if (hike && !hike.over) openHikeMenu(); };
+  startHikeRun();
+  showHikeIntro();
+  cancelAnimationFrame(hikeRaf);
+  const loop = () => {
+    if (!hike) return;
+    hike.time += 16.67;
+    if (hike.playerHit > 0) hike.playerHit -= 1;
+    if (hike.enemies) for (const e of hike.enemies) if (e.hit > 0) e.hit -= 1;
+    hikeDraw();
+    hikeRaf = requestAnimationFrame(loop);
+  };
+  hikeRaf = requestAnimationFrame(loop);
+}
+
+function closeHike() {
+  cancelAnimationFrame(hikeRaf); hikeRaf = 0;
+  const l = $('#hikeLayer'); if (l) l.remove();
+  hike = null;
+  if (view === 'title') renderTitle();
+}
+
+function hikeModal(html) { const w = $('#hikeEvent'); if (!w) return; w.innerHTML = `<div class="hike-modal">${html}</div>`; w.classList.remove('hidden'); }
+function hikeModalClose() { const w = $('#hikeEvent'); if (!w) return; w.classList.add('hidden'); w.innerHTML = ''; }
+function hikeLog(text) { if (!hike) return; const el = $('#hikeLog'); if (!el) return; el.textContent = text; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+function updateHikeHud() {
+  if (!hike || !hike.ctx) return;
+  const cfg = HIKE_LEVELS[hike.level];
+  const lv = $('#hikeLvl'); if (lv) lv.textContent = `Ярус ${hike.level + 1}/4 · ${cfg.alt} м`;
+  const hp = $('#hikeHp'); if (hp) hp.textContent = hike.hp + '/' + hike.maxHp;
+  const atk = $('#hikeAtk'); if (atk) atk.textContent = hike.atk;
+  const base = $('#hikeBase'); if (base) base.textContent = hike.base;
+  const obj = $('#hikeObj'); if (obj) obj.innerHTML = `<b>${cfg.name}</b> · ${cfg.objective} — <b>${hike.keysGot}/3</b> · потом к ${hike.level === 3 ? 'вершине 🏔' : 'перевалу 🚩'}`;
+}
+
+function startHikeRun() {
+  if (!hike) return;
+  hike.maxHp = 10; hike.hp = 10; hike.atk = 2; hike.base = 0; hike.steps = 0; hike.over = false; hike.busy = false; hike.playerHit = 0;
+  hikeModalClose();
+  hikeLoadLevel(0);
+  hikeLog('Поход начался! Ярус 1: «Лес у подножия». Собери снаряжение и ищи перевал 🚩.');
+}
+
+function hikeLoadLevel(li) {
+  const cfg = HIKE_LEVELS[li];
+  let built = null;
+  const start = { x: Math.floor(HIKE_GW / 2), y: HIKE_GH - 1 };
+  for (let attempt = 0; attempt < 90 && !built; attempt++) {
+    const grid = Array.from({ length: HIKE_GH }, () => Array(HIKE_GW).fill(0));
+    const wallCount = 13 + li * 2 + Math.floor(rand(0, 5));
+    let placed = 0, guard = 0;
+    while (placed < wallCount && guard++ < 600) {
+      const x = Math.floor(Math.random() * HIKE_GW), y = Math.floor(Math.random() * HIKE_GH);
+      if (x === start.x && y === start.y) continue;
+      if (grid[y][x] === 0) { grid[y][x] = 1; placed++; }
+    }
+    for (const d of [[-1, 0], [1, 0], [0, -1]]) { const x = start.x + d[0], y = start.y + d[1]; if (x >= 0 && x < HIKE_GW && y >= 0 && y < HIKE_GH) grid[y][x] = 0; }
+    const ex = Math.floor(Math.random() * HIKE_GW); grid[0][ex] = 0;
+    const exit = { x: ex, y: 0 };
+    const reach = hikeBFS(grid, start);
+    if (!reach[exit.y][exit.x]) continue;
+    const floor = [];
+    for (let y = 0; y < HIKE_GH; y++) for (let x = 0; x < HIKE_GW; x++) {
+      if (grid[y][x] === 0 && reach[y][x] && !(x === start.x && y === start.y) && !(x === exit.x && y === exit.y)) floor.push({ x, y });
+    }
+    if (floor.length < 40) continue;
+    for (let i = floor.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = floor[i]; floor[i] = floor[j]; floor[j] = t; }
+    const items = []; let k = 0;
+    for (let i = 0; i < 3; i++) { const c = floor[k++]; items.push({ x: c.x, y: c.y, kind: 'key', icon: cfg.keys[i][0], name: cfg.keys[i][1], taken: false }); }
+    for (let i = 0; i < cfg.foods; i++) { const c = floor[k++]; items.push({ x: c.x, y: c.y, kind: 'food', icon: '🍲', name: 'Горячий суп', taken: false }); }
+    { const c = floor[k++]; items.push({ x: c.x, y: c.y, kind: 'vit', icon: '💊', name: 'Трекрезан', taken: false }); }
+    for (let i = 0; i < cfg.orbs; i++) { const c = floor[k++]; items.push({ x: c.x, y: c.y, kind: 'base', icon: '⚡', name: 'База', taken: false }); }
+    for (let i = 0; i < cfg.events; i++) {
+      const c = floor[k++];
+      const used = items.filter((it) => it.kind === 'event').map((it) => it.eventIdx);
+      const pool = HIKE_EVENTS.map((_, idx) => idx).filter((idx) => !used.includes(idx));
+      const eIdx = pool.length ? pick(pool) : Math.floor(Math.random() * HIKE_EVENTS.length);
+      const ev = HIKE_EVENTS[eIdx];
+      items.push({ x: c.x, y: c.y, kind: 'event', icon: ev.icon, name: ev.title, eventIdx: eIdx, taken: false });
+    }
+    const enemies = [];
+    while (enemies.length < cfg.enemies && k < floor.length) {
+      const c = floor[k++];
+      if (Math.hypot(c.x - start.x, c.y - start.y) < 2.3) continue;
+      const kind = cfg.enemyKinds[enemies.length % cfg.enemyKinds.length], def = HIKE_ENEMIES[kind];
+      enemies.push({ x: c.x, y: c.y, kind, icon: def.icon, name: def.name, hp: def.hp, maxhp: def.hp, dmg: def.dmg, hit: 0 });
+    }
+    if (enemies.length < cfg.enemies) continue;
+    built = { grid, exit, items, enemies };
+  }
+  if (!built) {
+    const grid = Array.from({ length: HIKE_GH }, () => Array(HIKE_GW).fill(0));
+    const exit = { x: 0, y: 0 };
+    const cells = []; for (let y = 0; y < HIKE_GH; y++) for (let x = 0; x < HIKE_GW; x++) if (!(x === start.x && y === start.y) && !(x === exit.x && y === exit.y)) cells.push({ x, y });
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = cells[i]; cells[i] = cells[j]; cells[j] = t; }
+    let k = 0; const items = [];
+    for (let i = 0; i < 3; i++) { const c = cells[k++]; items.push({ x: c.x, y: c.y, kind: 'key', icon: cfg.keys[i][0], name: cfg.keys[i][1], taken: false }); }
+    for (let i = 0; i < cfg.foods; i++) { const c = cells[k++]; items.push({ x: c.x, y: c.y, kind: 'food', icon: '🍲', name: 'Горячий суп', taken: false }); }
+    { const c = cells[k++]; items.push({ x: c.x, y: c.y, kind: 'vit', icon: '💊', name: 'Трекрезан', taken: false }); }
+    const enemies = [];
+    for (let i = 0; i < cfg.enemies; i++) { const c = cells[cells.length - 1 - i]; const kind = cfg.enemyKinds[i % cfg.enemyKinds.length], def = HIKE_ENEMIES[kind]; enemies.push({ x: c.x, y: c.y, kind, icon: def.icon, name: def.name, hp: def.hp, maxhp: def.hp, dmg: def.dmg, hit: 0 }); }
+    built = { grid, exit, items, enemies };
+  }
+  hike.level = li; hike.grid = built.grid; hike.exit = built.exit; hike.items = built.items; hike.enemies = built.enemies;
+  hike.x = start.x; hike.y = start.y; hike.keysGot = 0; hike.playerHit = 0;
+  hike.explore = Array.from({ length: HIKE_GH }, () => Array(HIKE_GW).fill(false));
+  hikeReveal(); updateHikeHud();
+}
+
+function hikeReveal() {
+  if (!hike) return;
+  for (let y = 0; y < HIKE_GH; y++) for (let x = 0; x < HIKE_GW; x++) if (Math.hypot(x - hike.x, y - hike.y) <= 3.5) hike.explore[y][x] = true;
+}
+
+function hikeDraw() {
+  if (!hike || !hike.ctx) return;
+  const ctx = hike.ctx, pal = HIKE_PAL[hike.level], cfg = HIKE_LEVELS[hike.level];
+  ctx.setTransform(hike.RES, 0, 0, hike.RES, 0, 0);
+  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, HIKE_GW * HIKE_CG, HIKE_GH * HIKE_CG);
+  const visible = (x, y) => Math.hypot(x - hike.x, y - hike.y) <= 3.5;
+  for (let y = 0; y < HIKE_GH; y++) for (let x = 0; x < HIKE_GW; x++) {
+    if (!hike.explore[y][x]) continue;
+    const v = visible(x, y); ctx.globalAlpha = v ? 1 : 0.45;
+    const px = x * HIKE_CG, py = y * HIKE_CG;
+    if (hike.grid[y][x] === 1) {
+      ctx.fillStyle = pal.wall; mgRR(ctx, px + 2, py + 2, HIKE_CG - 4, HIKE_CG - 4, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.beginPath(); ctx.moveTo(px + HIKE_CG / 2, py + 6); ctx.lineTo(px + HIKE_CG - 8, py + HIKE_CG - 7); ctx.lineTo(px + 8, py + HIKE_CG - 7); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = (x + y) % 2 ? pal.floor : pal.floor2; mgRR(ctx, px + 1.5, py + 1.5, HIKE_CG - 3, HIKE_CG - 3, 6); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  // exit
+  if (hike.explore[hike.exit.y][hike.exit.x]) {
+    const ex = hike.exit.x * HIKE_CG + HIKE_CG / 2, ey = hike.exit.y * HIKE_CG + HIKE_CG / 2, v = visible(hike.exit.x, hike.exit.y);
+    ctx.globalAlpha = v ? 1 : 0.5;
+    const open = hike.keysGot >= 3, pu = 1 + (open ? 0.12 * Math.sin(hike.time * 0.12) : 0);
+    if (open) { ctx.fillStyle = 'rgba(255,201,138,.22)'; ctx.beginPath(); ctx.arc(ex, ey, 17 * pu, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,201,138,.95)'; ctx.lineWidth = 2; ctx.stroke(); }
+    else { ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(ex, ey, 15, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.font = '20px ' + EMOJI; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(hike.level === 3 ? '🏔' : '🚩', ex, ey + 1);
+    ctx.globalAlpha = 1;
+  }
+  // items
+  for (const it of hike.items) {
+    if (it.taken || !hike.explore[it.y][it.x] || !visible(it.x, it.y)) continue;
+    const ix = it.x * HIKE_CG + HIKE_CG / 2, iy = it.y * HIKE_CG + HIKE_CG / 2 + Math.sin(hike.time * 0.09 + it.x * 1.7) * 1.5;
+    if (it.kind === 'key' || it.kind === 'vit' || it.kind === 'base') { ctx.fillStyle = it.kind === 'key' ? 'rgba(255,201,138,.26)' : 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(ix, iy, 13, 0, 7); ctx.fill(); }
+    ctx.font = '19px ' + EMOJI; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.icon, ix, iy + 1);
+    if (it.kind === 'event') { ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '800 9px -apple-system, Arial, sans-serif'; ctx.fillText('?', ix + 11, iy - 11); }
+  }
+  // enemies
+  for (const en of hike.enemies) {
+    if (en.hp <= 0 || !visible(en.x, en.y)) continue;
+    const ex = en.x * HIKE_CG + HIKE_CG / 2, ey = en.y * HIKE_CG + HIKE_CG / 2;
+    const sc = en.hit > 0 ? 1 + en.hit * 0.015 : 1;
+    ctx.save(); ctx.translate(ex, ey); ctx.scale(sc, sc);
+    ctx.fillStyle = 'rgba(255,110,90,.22)'; ctx.beginPath(); ctx.arc(0, 0, 15, 0, 7); ctx.fill();
+    ctx.font = '19px ' + EMOJI; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(en.icon, 0, 1);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(ex - 11, ey - 19, 22, 4);
+    ctx.fillStyle = '#ff8a6a'; ctx.fillRect(ex - 11, ey - 19, 22 * clamp(en.hp / en.maxhp, 0, 1), 4);
+  }
+  // player
+  const px = hike.x * HIKE_CG + HIKE_CG / 2, py = hike.y * HIKE_CG + HIKE_CG / 2 + Math.sin(hike.time * 0.1) * 1.2;
+  ctx.fillStyle = 'rgba(255,155,90,.22)'; ctx.beginPath(); ctx.arc(px, py, 16, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ff9b5a'; ctx.beginPath(); ctx.arc(px, py, 13, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffe7c4'; ctx.beginPath(); ctx.arc(px, py, 10.6, 0, 7); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(px, py, 9.8, 0, 7); ctx.clip();
+  if (faceImg.complete && faceImg.naturalWidth) ctx.drawImage(faceImg, px - 9.8, py - 9.8, 19.6, 19.6);
+  ctx.restore();
+  if (hike.playerHit > 0) { ctx.fillStyle = `rgba(255,70,50,${hike.playerHit / 14 * 0.22})`; ctx.fillRect(0, 0, HIKE_GW * HIKE_CG, HIKE_GH * HIKE_CG); }
+  // level caption in corner
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = '800 9px -apple-system, Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText(cfg.name.toUpperCase() + ' · ' + cfg.alt + ' М', 8, 6);
+}
+
+function showHikeIntro() {
+  hike.busy = true;
+  const rec = hikeRec.bestHeight > 0 ? `Рекорд: ${hikeRec.bestHeight} м${hikeRec.wins ? ' · побед: ' + hikeRec.wins : ''}${hikeRec.bestBase ? ' · лучшая база: ' + hikeRec.bestBase : ''}.` : 'Рекордов пока нет — первый поход твой.';
+  hikeModal(`<div class="hike-event-k">Рогалик-восхождение · 4 яруса</div><div class="hike-event-title">🏔 Поход в горы</div>
+    <div class="hike-event-text">«Имба была бы прям в поход. Но палаток нет» — помнишь? Два года собирались, и вот ты на тропе. В рюкзаке спальник и пенка, впереди лес, камни, снега и вершина. На каждом ярусе собери 3 ключевых предмета, дерись с комарами, тучками и СДВГ-вихрями, выбирай награды на привале. Одна жизнь на поход.<br><br>${rec}</div>
+    <div class="hike-event-opts"><button type="button" class="next-btn" id="hikeGo">▶ В поход</button><button type="button" class="ghost" id="hikeQuit">← Назад</button></div>`);
+  $('#hikeGo').onclick = () => { sfx('click'); hikeModalClose(); hike.busy = false; updateHikeHud(); };
+  $('#hikeQuit').onclick = () => { sfx('click'); closeHike(); };
+}
+
+function openHikeMenu() {
+  if (!hike || hike.over) return;
+  hike.busy = true;
+  const cfg = HIKE_LEVELS[hike.level];
+  hikeModal(`<div class="hike-event-k">Пауза</div><div class="hike-event-title">Привал</div><div class="hike-event-text">Ярус ${hike.level + 1} из 4 · ${cfg.name}. Энергия ${hike.hp}/${hike.maxHp}, сила ${hike.atk}, база ${hike.base}.</div>
+    <div class="hike-event-opts"><button type="button" class="next-btn" id="hikeResume">Продолжить поход</button><button type="button" class="ghost" id="hikeAgain2">Начать поход заново</button><button type="button" class="ghost" id="hikeQuit2">Выйти</button></div>`);
+  $('#hikeResume').onclick = () => { sfx('click'); hikeModalClose(); hike.busy = false; };
+  $('#hikeAgain2').onclick = () => { sfx('click'); hikeModalClose(); startHikeRun(); };
+  $('#hikeQuit2').onclick = () => { sfx('click'); closeHike(); };
+}
+
+function hikeEvent(it) {
+  const ev = HIKE_EVENTS[it.eventIdx];
+  hikeModal(`<div class="hike-event-k">Событие в пути</div><div class="hike-event-title">${ev.icon} ${ev.title}</div><div class="hike-event-text">${ev.text}</div>
+    <div class="hike-event-opts">${ev.options.map((o, k) => `<button type="button" class="opt" data-opt="${k}">${o.label}</button>`).join('')}</div>`);
+  $$('#hikeEvent [data-opt]').forEach((b) => {
+    b.onclick = () => {
+      const k = +b.dataset.opt; ev.options[k].apply();
+      hikeModalClose(); hike.busy = false;
+      hikeLog(`${ev.icon} ${ev.title}: ${ev.options[k].label.replace(/\s*\(.*\)$/, '')}.`);
+      updateHikeHud(); hikeReveal(); afterHikeTurn();
+    };
+  });
+}
+
+function pickHikeItem(it) {
+  it.taken = true; hike.items = hike.items.filter((i) => i !== it);
+  if (it.kind === 'key') {
+    hike.keysGot++; sfx('pickup');
+    hikeLog(`Найдено: ${it.name}. ${HIKE_LEVELS[hike.level].keyWord} — ${hike.keysGot}/3.` + (hike.keysGot >= 3 ? (hike.level === 3 ? ' Всё! Теперь к вершине 🏔' : ' Всё! Теперь к перевалу 🚩') : ''));
+  } else if (it.kind === 'food') { hike.hp = Math.min(hike.maxHp, hike.hp + 3); sfx('pickup'); hikeLog('🍲 Горячий суп: +3 энергии.'); }
+  else if (it.kind === 'vit') { hike.atk += 1; hike.hp = Math.min(hike.maxHp, hike.hp + 2); sfx('pickup'); hikeLog('💊 Трекрезан: +1 к силе, +2 энергии. Повышенная концентрация!'); }
+  else if (it.kind === 'base') { hike.base += 2; sfx('pickup'); hikeLog('⚡ База! +2.'); }
+  else if (it.kind === 'event') { hike.busy = true; hikeEvent(it); }
+  updateHikeHud();
+}
+
+function afterHikeTurn() {
+  if (!hike || hike.busy || hike.over) return;
+  for (const e of hike.enemies) {
+    if (e.hp <= 0) continue;
+    const ax = Math.abs(e.x - hike.x), ay = Math.abs(e.y - hike.y);
+    if (ax + ay === 1) {
+      hike.hp -= e.dmg; hike.playerHit = 14; e.hit = 6; sfx('wrong');
+      hikeLog(`${e.icon} ${e.name}: −${e.dmg} энергии.`);
+      if (hike.hp <= 0) { hike.hp = 0; updateHikeHud(); hikeDeath(); return; }
+    } else {
+      const dx = Math.sign(hike.x - e.x), dy = Math.sign(hike.y - e.y);
+      const opts = ax >= ay ? [[dx, 0], [0, dy]] : [[0, dy], [dx, 0]];
+      for (const d of opts) {
+        if (!d[0] && !d[1]) continue;
+        const tx = e.x + d[0], ty = e.y + d[1];
+        if (tx < 0 || ty < 0 || tx >= HIKE_GW || ty >= HIKE_GH) continue;
+        if (hike.grid[ty][tx] === 1) continue;
+        if (hike.enemies.some((o) => o !== e && o.hp > 0 && o.x === tx && o.y === ty)) continue;
+        if (tx === hike.x && ty === hike.y) continue;
+        e.x = tx; e.y = ty; break;
+      }
+    }
+  }
+  hikeReveal(); updateHikeHud();
+}
+
+function hikeMove(dx, dy) {
+  if (!hike || hike.busy || hike.over) return;
+  const nx = hike.x + dx, ny = hike.y + dy;
+  if (nx < 0 || ny < 0 || nx >= HIKE_GW || ny >= HIKE_GH) return;
+  if (hike.grid[ny][nx] === 1) { hikeLog('Скала — не пройти.'); return; }
+  const en = hike.enemies.find((e) => e.hp > 0 && e.x === nx && e.y === ny);
+  if (en) {
+    hike.steps++; en.hp -= hike.atk; en.hit = 8; sfx('wrong');
+    if (en.hp <= 0) { hikeLog(`${en.icon} ${en.name} отступает. +1 база.`); hike.enemies = hike.enemies.filter((e) => e !== en); hike.base += 1; sfx('pickup'); }
+    else hikeLog(`${en.icon} ${en.name}: −${hike.atk} HP (осталось ${en.hp}).`);
+    updateHikeHud(); afterHikeTurn(); return;
+  }
+  hike.x = nx; hike.y = ny; hike.steps++;
+  hikeReveal();
+  const it = hike.items.find((i) => !i.taken && i.x === nx && i.y === ny);
+  if (it) { pickHikeItem(it); if (hike.busy || hike.over) { updateHikeHud(); return; } }
+  if (nx === hike.exit.x && ny === hike.exit.y) {
+    if (hike.keysGot >= 3) { hikeLevelCleared(); return; }
+    hikeLog(`Перевал закрыт: ${hike.keysGot}/3. ${HIKE_LEVELS[hike.level].objective}.`);
+  }
+  updateHikeHud(); afterHikeTurn(); updateHikeHud();
+}
+
+function hikeLevelCleared() {
+  if (!hike || hike.over) return;
+  hike.busy = true; sfx('card');
+  const li = hike.level;
+  if (li === HIKE_LEVELS.length - 1) { hikeVictory(); return; }
+  const next = HIKE_LEVELS[li + 1];
+  hikeModal(`<div class="hike-event-k">Перевал пройден · ${HIKE_LEVELS[li].alt} м</div><div class="hike-event-title">Привал. Выбери награду</div>
+    <div class="hike-event-text">Впереди — «${next.name}», ${next.alt} м. Сейчас у тебя ${hike.hp}/${hike.maxHp} энергии и сила ${hike.atk}.</div>
+    <div class="hike-event-opts hike-rewards">
+      <button type="button" class="opt" data-reward="atk"><span class="opt-ico">💊</span><span><b>Трекрезан</b><small>+1 к силе атаки</small></span></button>
+      <button type="button" class="opt" data-reward="hp"><span class="opt-ico">🛌</span><span><b>Спальник и пенка</b><small>+3 к макс. энергии и +3 энергии</small></span></button>
+      <button type="button" class="opt" data-reward="base"><span class="opt-ico">⚡</span><span><b>База</b><small>+6 базы</small></span></button>
+    </div>`);
+  $$('#hikeEvent [data-reward]').forEach((b) => {
+    b.onclick = () => {
+      const r = b.dataset.reward;
+      if (r === 'atk') hike.atk += 1; else if (r === 'hp') { hike.maxHp += 3; hike.hp = Math.min(hike.maxHp, hike.hp + 3); } else hike.base += 6;
+      hikeModalClose(); hikeLoadLevel(li + 1); hike.busy = false;
+      const nc = HIKE_LEVELS[li + 1];
+      hikeLog(`Ярус ${li + 2}: «${nc.name}» (${nc.alt} м). ${nc.objective}.`);
+    };
+  });
+}
+
+function hikeDeath() {
+  if (!hike) return;
+  hike.over = true; hike.busy = true; sfx('wrong');
+  const cfg = HIKE_LEVELS[hike.level];
+  hikeRec.runs += 1; hikeRec.bestHeight = Math.max(hikeRec.bestHeight, cfg.alt); hikeRec.bestBase = Math.max(hikeRec.bestBase, hike.base); saveHikeRec();
+  updateHikeHud();
+  hikeModal(`<div class="hike-event-k">Поход окончен · ${cfg.alt} м</div><div class="hike-event-title">😵 Силы кончились</div>
+    <div class="hike-event-text">Ты дошёл до яруса «${cfg.name}» (${cfg.alt} м). База: ${hike.base}, шагов: ${hike.steps}. В следующий раз — больше трекрезана и меньше комаров.<br>Рекорд: ${hikeRec.bestHeight} м.</div>
+    <div class="hike-event-opts"><button type="button" class="next-btn" data-act="again">Ещё раз</button><button type="button" class="ghost" data-act="quit">Выйти</button></div>`);
+  $$('#hikeEvent [data-act]').forEach((b) => { b.onclick = () => { sfx('click'); if (b.dataset.act === 'again') startHikeRun(); else closeHike(); }; });
+}
+
+function hikeVictory() {
+  if (!hike) return;
+  hike.over = true; hike.busy = true; sfx('win');
+  hikeRec.runs += 1; hikeRec.wins += 1; hikeRec.bestHeight = Math.max(hikeRec.bestHeight, 3800); hikeRec.bestBase = Math.max(hikeRec.bestBase, hike.base); saveHikeRec();
+  updateHikeHud();
+  hikeModal(`<div class="hike-event-k">Вершина · 3800 м</div><div class="hike-event-title">🏔 Ты на вершине!</div>
+    <div class="hike-event-text">«Должен собрать чётки, чтобы попасть в рай» — сферы собраны, чётки готовы. В рюкзаке ${hike.base} базы, за спиной ${hike.steps} шагов, впереди — Новый год. Тот самый поход, который вы планировали два года, наконец-то случился.<br><br>Побед в походах: ${hikeRec.wins}. Рекорд базы: ${hikeRec.bestBase}.</div>
+    <div class="hike-event-opts"><button type="button" class="next-btn" data-act="again">Ещё раз</button><button type="button" class="ghost" data-act="quit">Выйти</button></div>`);
+  $$('#hikeEvent [data-act]').forEach((b) => { b.onclick = () => { sfx('click'); if (b.dataset.act === 'again') startHikeRun(); else closeHike(); }; });
+}
+
+window.addEventListener('keydown', (e) => {
+  if (!hike || hike.busy) return;
+  const k = e.key.toLowerCase();
+  let dx = 0, dy = 0;
+  if (k === 'arrowleft' || k === 'a' || k === 'ф') dx = -1;
+  else if (k === 'arrowright' || k === 'd' || k === 'в') dx = 1;
+  else if (k === 'arrowup' || k === 'w' || k === 'ц') dy = -1;
+  else if (k === 'arrowdown' || k === 's' || k === 'ы') dy = 1;
+  if (dx || dy) { e.preventDefault(); hikeMove(dx, dy); }
+  else if (k === 'escape') { e.preventDefault(); openHikeMenu(); }
+});
+
 /* ================== boot ================== */
+loadHikeRec();
 loadSave();
 renderTitle();
 </script>
