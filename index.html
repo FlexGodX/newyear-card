@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>С Новым годом, Русик! — открытка</title>
-<meta name="description" content="Открытка для Русика: нажми на ёлку, чтобы зажечь огни, и забери подарок.">
+<meta name="description" content="Открытка для Русика: нажми на ёлку, чтобы зажечь огни, и забери подарок. Внутри — игра «РУСИК: Большая база».">
 <meta name="theme-color" content="#07130e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flexgodx.github.io/newyear-card/">
 <meta property="og:title" content="С Новым годом, Русик! ✨">
-<meta property="og:description" content="Открытка с сюрпризом: нажми на ёлку — зажги огни. Внутри — подарок.">
+<meta property="og:description" content="Открытка с сюрпризом: нажми на ёлку — зажги огни. Внутри — игра-квест с мини-играми и подарок.">
 <meta property="og:image" content="https://flexgodx.github.io/osint-gift/poster.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="С Новым годом, Русик!">
@@ -108,14 +108,35 @@ h1 .l2{display:block; font-style:italic; font-size:1.44em; line-height:.98; lett
 .cta{margin-top:clamp(10px, 1.8svh, 18px); display:flex; flex-direction:column; align-items:center; gap:8px;
   opacity:0; transform:translateY(14px); transition:opacity .9s ease .65s, transform .9s cubic-bezier(.2,.8,.2,1) .65s; pointer-events:none}
 .lit .cta{opacity:1; transform:none; pointer-events:auto}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:52px; padding:0 28px; border-radius:999px; text-decoration:none;
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:52px; padding:0 28px; border-radius:999px; text-decoration:none; cursor:pointer; border:0;
   font:700 15px/1 var(--sans); letter-spacing:.01em; color:#1a1508; background:linear-gradient(135deg, #f9b654, #f2883a);
-  box-shadow:0 14px 34px rgba(242,136,58,.32), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease}
-.btn svg{width:18px; height:18px}
+  box-shadow:0 14px 34px rgba(242,136,58,.32), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .2s ease;
+  -webkit-tap-highlight-color:transparent}
+.btn svg{width:18px; height:18px; flex:0 0 auto}
 .btn:hover{transform:translateY(-2px); box-shadow:0 18px 40px rgba(242,136,58,.42), inset 0 1px 0 rgba(255,255,255,.35)}
 .btn:active{transform:translateY(0) scale(.985)}
 .btn:focus-visible{outline:2px solid var(--ink); outline-offset:4px}
+.btn-ghost{min-height:44px; padding:0 20px; font:700 13.5px/1.15 var(--sans); color:var(--ink); background:rgba(244,236,218,.06); border:1px solid rgba(244,236,218,.2); box-shadow:none; text-align:center}
+.btn-ghost svg{width:16px; height:16px}
+.btn-ghost:hover{background:rgba(244,236,218,.11); transform:none; box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.btn-ghost:active{transform:scale(.985)}
 .cta-note{margin:0; font:600 10.5px/1.5 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3)}
+
+/* full-screen game layer */
+.game-layer{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; background:#08131f; animation:fadeIn .25s ease}
+.game-layer[hidden]{display:none}
+@keyframes fadeIn{from{opacity:0} to{opacity:1}}
+.game-bar{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px 10px;
+  background:#07130e; border-bottom:1px solid rgba(244,236,218,.14); color:var(--ink)}
+.game-back{appearance:none; -webkit-appearance:none; border:1px solid rgba(244,236,218,.24); background:rgba(244,236,218,.06); color:var(--ink); min-height:34px; padding:0 13px; border-radius:999px;
+  font:700 12.5px/1 var(--sans); cursor:pointer; white-space:nowrap; transition:background .2s ease, transform .15s ease; -webkit-tap-highlight-color:transparent}
+.game-back:hover{background:rgba(244,236,218,.13)}
+.game-back:active{transform:scale(.97)}
+.game-back:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+.game-bar-title{flex:1; min-width:0; text-align:center; font:700 10.5px/1.2 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:rgba(244,236,218,.62); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.game-bar-ico{flex:0 0 auto; font-size:16px; line-height:1; opacity:.85}
+.game-frame{flex:1 1 auto; display:block; width:100%; min-height:0; border:0; background:#08131f}
+body.game-open{overflow:hidden}
 
 .fine{margin-top:auto; padding-top:12px; font:600 10px/1 var(--sans); letter-spacing:.26em; text-transform:uppercase; color:var(--ink-3)}
 .fine span{color:var(--amber); margin:0 6px}
@@ -134,8 +155,12 @@ h1 .l2{display:block; font-style:italic; font-size:1.44em; line-height:.98; lett
 /* short screens */
 @media (max-height: 700px){
   .card{padding-top:16px}
-  .stage{width:min(58vw, 270px)}
+  .stage{width:min(56vw, 262px)}
   .fine{padding-top:10px}
+}
+@media (max-width: 420px){
+  .cta-note{font-size:9.5px; letter-spacing:.1em}
+  .btn-ghost{font-size:13px; padding:0 16px}
 }
 </style>
 </head>
@@ -264,15 +289,28 @@ h1 .l2{display:block; font-style:italic; font-size:1.44em; line-height:.98; lett
   <p class="greet">Пусть новый год будет спокойным и добрым. Пусть дома ждёт тепло, рядом — свои, в работе — удача и верные зацепки, а всё загаданное обязательно сбудется.<br><span class="sign">Здоровья, мира и счастья тебе и твоим близким!</span></p>
 
   <div class="cta">
-    <a class="btn" href="https://flexgodx.github.io/osint-gift/" target="_blank" rel="noopener">
-      Открыть подарок
+    <button class="btn" id="gameBtn" type="button">
+      🎮 Играть в игру
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="cta-note">«РУСИК: Большая база» · 13 глав · 12 мини-игр · ваши фото и голосовые</p>
+    <a class="btn btn-ghost" href="https://flexgodx.github.io/osint-gift/" target="_blank" rel="noopener" aria-label="Открыть подарок — полевой OSINT-комплект">
+      Подарок: полевой OSINT-комплект
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <p class="cta-note">внутри — полевой OSINT-комплект</p>
   </div>
 
   <p class="fine">31·12·2026<span>✦</span>с любовью</p>
 </main>
+
+<div class="game-layer" id="gameLayer" hidden role="dialog" aria-modal="true" aria-label="Игра «РУСИК: Большая база»">
+  <div class="game-bar">
+    <button class="game-back" id="gameClose" type="button">← К открытке</button>
+    <span class="game-bar-title">РУСИК: Большая база</span>
+    <span class="game-bar-ico" aria-hidden="true">🎮</span>
+  </div>
+  <iframe class="game-frame" id="gameFrame" title="РУСИК: Большая база — новогодний квест с мини-играми" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div>
 
 <script>
 (function(){
@@ -325,7 +363,28 @@ h1 .l2{display:block; font-style:italic; font-size:1.44em; line-height:.98; lett
   }
   tree.addEventListener('click', light);
 
-  if(reduce || /[?#&](lit|screenshot)\b/.test(location.search+location.hash)) { setTimeout(light, reduce?0:350); }
+  /* game inside the card */
+  var gameLayer=document.getElementById('gameLayer'), gameFrame=document.getElementById('gameFrame'), gameBtn=document.getElementById('gameBtn'), gameClose=document.getElementById('gameClose');
+  var gameOpen=false;
+  function openGame(){
+    if(!gameLayer) return;
+    if(!gameFrame.getAttribute('src')) gameFrame.setAttribute('src','game.html');
+    gameLayer.hidden=false; gameOpen=true; document.body.classList.add('game-open');
+    try{ history.replaceState(null,'', location.pathname+location.search+'#game'); }catch(e){}
+    setTimeout(function(){ try{ gameFrame.focus(); }catch(e){} }, 80);
+  }
+  function closeGame(){
+    if(!gameLayer || !gameOpen) return;
+    gameLayer.hidden=true; gameOpen=false; document.body.classList.remove('game-open');
+    try{ history.replaceState(null,'', location.pathname+location.search); }catch(e){}
+    try{ gameBtn.focus({preventScroll:true}); }catch(e){}
+  }
+  if(gameBtn) gameBtn.addEventListener('click', openGame);
+  if(gameClose) gameClose.addEventListener('click', closeGame);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && gameOpen) closeGame(); });
+
+  if(reduce || /[?#&](lit|game|screenshot)\b/.test(location.search+location.hash)) { setTimeout(light, reduce?0:350); }
+  if(location.hash==='#game'){ setTimeout(openGame, reduce?50:450); }
   if(location.hash==='#gift'){ location.href='https://flexgodx.github.io/osint-gift/'; }
 })();
 </script>
